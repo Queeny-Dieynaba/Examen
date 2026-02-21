@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+  <h2>Gestion des Médecins</h2>
+
+  <!-- Formulaire d'ajout -->
+  <form (ngSubmit)="createMedecin()" class="form">
+    <div>
+      <label>Nom :</label>
+      <input type="text" [(ngModel)]="nom" name="nom" required>
+    </div>
+
+    <div>
+      <label>Prénom :</label>
+      <input type="text" [(ngModel)]="prenom" name="prenom" required>
+    </div>
+
+    <div>
+      <label>Spécialité :</label>
+      <input type="text" [(ngModel)]="specialite" name="specialite" required>
+    </div>
+
+    <div>
+      <label>Téléphone :</label>
+      <input type="text" [(ngModel)]="telephone" name="telephone" required>
+    </div>
+
+    <button type="submit">Ajouter Médecin</button>
+  </form>
+
+  <hr>
+
+  <!-- Liste des médecins -->
+  <h3>Liste des Médecins</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Spécialité</th>
+        <th>Téléphone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of medecins">
+        <td>{{ m.nom }}</td>
+        <td>{{ m.prenom }}</td>
+        <td>{{ m.specialite }}</td>
+        <td>{{ m.telephone }}</td>
+        <td>
+          <button (click)="updateMedecin(m)">Modifier</button>
+          <button (click)="deleteMedecin(m)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

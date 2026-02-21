@@ -1,0 +1,64 @@
+<div class="container">
+  <h2>Gestion des Rendez-vous</h2>
+
+  <!-- Formulaire de création -->
+  <form (ngSubmit)="createRendezvous()" class="form">
+    <div>
+      <label>Date :</label>
+      <input type="date" [(ngModel)]="dateRdv" name="dateRdv" required>
+    </div>
+
+    <div>
+      <label>Heure :</label>
+      <input type="time" [(ngModel)]="heureRdv" name="heureRdv" required>
+    </div>
+
+    <div>
+      <label>Patient :</label>
+      <select [(ngModel)]="idPa" name="idPa" required>
+        <option *ngFor="let p of patients" [value]="p.id">
+          {{ p.nom }} {{ p.prenom }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label>Médecin :</label>
+      <select [(ngModel)]="idMed" name="idMed" required>
+        <option *ngFor="let m of medecins" [value]="m.id">
+          Dr. {{ m.nom }} ({{ m.specialite }})
+        </option>
+      </select>
+    </div>
+
+    <button type="submit">Créer Rendez-vous</button>
+  </form>
+
+  <hr>
+
+  <!-- Liste des rendez-vous -->
+  <h3>Liste des Rendez-vous</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Heure</th>
+        <th>Patient</th>
+        <th>Médecin</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rv of rendezvousList">
+        <td>{{ rv.dateRdv }}</td>
+        <td>{{ rv.heureRdv }}</td>
+        <td>{{ rv.patientNom }} {{ rv.patientPrenom }}</td>
+        <td>Dr. {{ rv.medecinNom }} ({{ rv.specialite }})</td>
+        <td>
+          <button (click)="updateRendezvous(rv)">Modifier</button>
+          <button (click)="deleteRendezvous(rv)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

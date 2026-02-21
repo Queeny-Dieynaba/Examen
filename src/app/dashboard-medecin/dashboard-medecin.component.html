@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - Médecin</title>
+</head>
+<body>
+    <div class="dashboard-container">
+  <h2>Bienvenue {{ username }}</h2>
+
+  <!-- Notifications -->
+  <div class="notifications">
+    <h3>Notifications</h3>
+    <ul>
+      <li *ngFor="let notif of notifications">{{ notif }}</li>
+    </ul>
+  </div>
+
+  <!-- Menu de navigation -->
+  <div class="menu">
+    <button (click)="goToPatients()">Voir les Patients</button>
+    <button (click)="goToRendezvous()">Voir les Rendez-vous</button>
+  </div>
+
+  <!-- Déconnexion -->
+  <div class="logout">
+    <button (click)="logout()">Déconnexion</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "nom": " NDOUR",
+    "prenom": "Danty",
+    "specialite": "Neurologie",
+    "telephone": "771111111", 
+    "username": "medecin1", 
+    "password": "123" 
+  },
+  {
+    "id": 2,
+    "nom": "KANE",
+    "prenom": "Matou",
+    "specialite": "Urologie",
+    "telephone": "772222222" , 
+    "username": "medecin2", 
+    "password": "123" 
+  },
+  { "id": 3, 
+  "nom": "Fall", 
+  "prenom": "Awa", 
+  "specialite": "Cardiologie", 
+  "telephone": "773333333", 
+  "username": "medecin3", 
+  "password": "123" 
+  }, 
+  { "id": 4, 
+  "nom": "DECONINCK", 
+  "prenom": "Fatimata", 
+  "specialite": "Dermatologie", 
+  "telephone": "774444444", 
+  "username": "medecin4", 
+  "password": "123" }
+]

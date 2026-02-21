@@ -1,0 +1,70 @@
+<div class="container">
+  <h2>Gestion des Patients</h2>
+
+  <!-- Formulaire d'ajout -->
+  <form (ngSubmit)="createPatient()" class="form">
+    <div>
+      <label>Nom :</label>
+      <input type="text" [(ngModel)]="nom" name="nom" required>
+    </div>
+
+    <div>
+      <label>Prénom :</label>
+      <input type="text" [(ngModel)]="prenom" name="prenom" required>
+    </div>
+
+    <div>
+      <label>Âge :</label>
+      <input type="number" [(ngModel)]="age" name="age" required>
+    </div>
+
+    <div>
+      <label>Date rendez-vous :</label>
+      <input type="date" [(ngModel)]="dateRdv" name="dateRdv" required>
+    </div>
+
+    <div>
+      <label>Heure rendez-vous :</label>
+      <input type="time" [(ngModel)]="heureRdv" name="heureRdv" required>
+    </div>
+
+    <div>
+      <label>Téléphone :</label>
+      <input type="text" [(ngModel)]="telephone" name="telephone" required>
+    </div>
+
+    <button type="submit">Ajouter Patient</button>
+  </form>
+
+  <hr>
+
+  <!-- Liste des patients -->
+  <h3>Liste des Patients</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Âge</th>
+        <th>Date RDV</th>
+        <th>Heure RDV</th>
+        <th>Téléphone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of patients">
+        <td><input [(ngModel)]="p.nom" name="nom{{p.id}}"></td>
+        <td><input [(ngModel)]="p.prenom" name="prenom{{p.id}}"></td>
+        <td><input [(ngModel)]="p.age" name="age{{p.id}}" type="number"></td>
+        <td><input [(ngModel)]="p.dateRdv" name="dateRdv{{p.id}}" type="date"></td>
+        <td><input [(ngModel)]="p.heureRdv" name="heureRdv{{p.id}}" type="time"></td>
+        <td><input [(ngModel)]="p.telephone" name="telephone{{p.id}}"></td>
+        <td>
+          <button (click)="updatePatient(p)">Enregistrer</button>
+          <button (click)="deletePatient(p)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
